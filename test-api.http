@@ -1,0 +1,72 @@
+### Health Check
+GET http://localhost:3000/health
+
+### Register a new user
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123",
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+### Login with the registered user
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Login with seeded admin user
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@senafin.com",
+  "password": "admin123"
+}
+
+### Login with seeded test user
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@senafin.com",
+  "password": "user123"
+}
+
+### Get user profile (replace YOUR_ACCESS_TOKEN with actual token)
+GET http://localhost:3000/api/auth/profile
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### Refresh token (replace YOUR_REFRESH_TOKEN with actual token)
+POST http://localhost:3000/api/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN"
+}
+
+### Change password (replace YOUR_ACCESS_TOKEN with actual token)
+PUT http://localhost:3000/api/auth/change-password
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+{
+  "currentPassword": "password123",
+  "newPassword": "newpassword123"
+}
+
+### Update profile (replace YOUR_ACCESS_TOKEN with actual token)
+PUT http://localhost:3000/api/auth/profile
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+{
+  "firstName": "Updated",
+  "lastName": "Name"
+} 
